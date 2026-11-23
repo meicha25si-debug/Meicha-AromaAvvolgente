@@ -1,4 +1,3 @@
-﻿
 @extends('layouts.admin.app')
 
 @section('title', 'Tambah User | Aroma Avvolgente')
@@ -32,6 +31,18 @@
             </div>
 
             <div class="mb-3">
+                <label for="role" class="form-label">Role</label>
+                <select name="role" id="role" class="form-control" required>
+                    <option value="">-- Pilih Role --</option>
+                    <option value="Super Admin" {{ old('role') == 'Super Admin' ? 'selected' : '' }}>Super Admin</option>
+                    <option value="mitra" {{ old('role') == 'mitra' ? 'selected' : '' }}>Mitra</option>
+                </select>
+                @error('role')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
                 <input type="password" name="password" id="password"
                        class="form-control" minlength="8" required>
@@ -57,4 +68,3 @@
     </div>
 </div>
 @endsection
-

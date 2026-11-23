@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin.app')
+@extends('layouts.admin.app')
 
 @section('title', 'Edit User | Aroma Avvolgente')
 
@@ -28,6 +28,18 @@
                        class="form-control"
                        value="{{ old('email', $user->email) }}" required>
                 @error('email')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="role" class="form-label">Role</label>
+                <select name="role" id="role" class="form-control" required>
+                    <option value="">-- Pilih Role --</option>
+                    <option value="Super Admin" {{ old('role', $user->role) == 'Super Admin' ? 'selected' : '' }}>Super Admin</option>
+                    <option value="mitra" {{ old('role', $user->role) == 'mitra' ? 'selected' : '' }}>Mitra</option>
+                </select>
+                @error('role')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>
@@ -63,4 +75,3 @@
     </div>
 </div>
 @endsection
-

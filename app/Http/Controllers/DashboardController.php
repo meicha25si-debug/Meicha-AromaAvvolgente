@@ -11,88 +11,66 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // =====================================
-        // PENERAPAN ELOQUENT ORM
-        // =====================================
-
+        // ELOQUENT ORM
         $totalProduk = ProdukKue::count();
         $totalKategori = KategoriKue::count();
         $totalUser = User::count();
 
-        // Eloquent: lima produk terbaru
         $produkTerbaru = ProdukKue::latest()
             ->take(5)
             ->get();
 
+        // QUERY BUILDER
+        $totalPelanggan = DB::table('pelanggan')->count();
 
-        // =====================================
-        // PENERAPAN QUERY BUILDER
-        // =====================================
-
-        // Menghitung seluruh pelanggan
-        $totalPelanggan = DB::table('pelanggan')
-            ->count();
-
-
-        // =====================================
-        // 1. LEFT JOIN
-        // Menampilkan stok produk dan kategorinya
-        // =====================================
-
+        // LEFT JOIN: stok menipis dan kategori produk
         $stokMenipis = DB::table('produk_kues')
-            ->leftJoin(
-                'kategori_kues',
-                'produk_kues.kategori_id',
-                '=',
-                'kategori_kues.id'
-            )
+            ->leftJoin('kategori_kues', function ($join) {
+                $join->on(
+                    DB::raw('LOWER(TRIM(produk_kues.kategori))'),
+                    '=',
+                    DB::raw('LOWER(TRIM(kategori_kues.nama_kategori))')
+                );
+            })
             ->select(
                 'produk_kues.id',
-                'produk_kues.nama_produk as nama_kue',
+                'produk_kues.nama_kue',
                 'kategori_kues.nama_kategori as kategori',
                 'produk_kues.stok',
                 'produk_kues.harga'
             )
             ->where('produk_kues.stok', '<=', 5)
-            ->orderBy('produk_kues.stok', 'asc')
-            ->orderBy('produk_kues.nama_produk', 'asc')
+            ->orderBy('produk_kues.stok')
+            ->orderBy('produk_kues.nama_kue')
             ->get();
 
-
-        // =====================================
-        // 2. INNER JOIN
-        // Menggabungkan produk dan kategori
-        // =====================================
-
+        // INNER JOIN: produk beserta kategorinya
         $produkDenganKategori = DB::table('produk_kues')
-            ->join(
-                'kategori_kues',
-                'produk_kues.kategori_id',
-                '=',
-                'kategori_kues.id'
-            )
+            ->join('kategori_kues', function ($join) {
+                $join->on(
+                    DB::raw('LOWER(TRIM(produk_kues.kategori))'),
+                    '=',
+                    DB::raw('LOWER(TRIM(kategori_kues.nama_kategori))')
+                );
+            })
             ->select(
                 'produk_kues.id',
-                'produk_kues.nama_produk',
+                'produk_kues.nama_kue',
                 'kategori_kues.nama_kategori',
                 'produk_kues.harga',
                 'produk_kues.stok'
             )
             ->get();
 
-
-        // =====================================
-        // 3. LEFT JOIN
-        // Menampilkan seluruh kategori dan jumlah produk
-        // =====================================
-
+        // LEFT JOIN: jumlah produk setiap kategori
         $produkPerKategori = DB::table('kategori_kues')
-            ->leftJoin(
-                'produk_kues',
-                'kategori_kues.id',
-                '=',
-                'produk_kues.kategori_id'
-            )
+            ->leftJoin('produk_kues', function ($join) {
+                $join->on(
+                    DB::raw('LOWER(TRIM(kategori_kues.nama_kategori))'),
+                    '=',
+                    DB::raw('LOWER(TRIM(produk_kues.kategori))')
+                );
+            })
             ->select(
                 'kategori_kues.nama_kategori as kategori',
                 DB::raw('COUNT(produk_kues.id) as jumlah_produk')
@@ -104,21 +82,17 @@ class DashboardController extends Controller
             ->orderBy('kategori_kues.nama_kategori')
             ->get();
 
-
-        // =====================================
-        // 4. NESTED WHERE
-        // Produk stok sedikit ATAU harga tinggi
-        // =====================================
-
+        // NESTED WHERE: stok sedikit ATAU harga tinggi
         $produkFilter = DB::table('produk_kues')
-            ->leftJoin(
-                'kategori_kues',
-                'produk_kues.kategori_id',
-                '=',
-                'kategori_kues.id'
-            )
+            ->leftJoin('kategori_kues', function ($join) {
+                $join->on(
+                    DB::raw('LOWER(TRIM(produk_kues.kategori))'),
+                    '=',
+                    DB::raw('LOWER(TRIM(kategori_kues.nama_kategori))')
+                );
+            })
             ->select(
-                'produk_kues.nama_produk',
+                'produk_kues.nama_kue',
                 'kategori_kues.nama_kategori',
                 'produk_kues.harga',
                 'produk_kues.stok'
@@ -127,13 +101,8 @@ class DashboardController extends Controller
                 $query->where('produk_kues.stok', '<=', 5)
                     ->orWhere('produk_kues.harga', '>=', 50000);
             })
-            ->orderBy('produk_kues.nama_produk')
+            ->orderBy('produk_kues.nama_kue')
             ->get();
-
-
-        // =====================================
-        // MENAMPILKAN DATA KE DASHBOARD
-        // =====================================
 
         return view('admin.dashboard', compact(
             'totalProduk',

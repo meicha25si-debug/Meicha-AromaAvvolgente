@@ -1,4 +1,3 @@
-﻿
 @extends('layouts.admin.app')
 
 @section('title', 'Data User | Aroma Avvolgente')
@@ -20,6 +19,7 @@
                         <th>No.</th>
                         <th>Nama</th>
                         <th>Email</th>
+                        <th>Role</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
@@ -29,6 +29,7 @@
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $user->name }}</td>
                         <td>{{ $user->email }}</td>
+                        <td>{{ $user->role }}</td>
                         <td>
                             <a href="{{ route('user.edit', $user->id) }}"
                                class="btn btn-sm btn-warning">Edit</a>
@@ -46,7 +47,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="text-center">
+                        <td colspan="5" class="text-center">
                             Belum ada data user.
                         </td>
                     </tr>
@@ -57,4 +58,3 @@
     </div>
 </div>
 @endsection
-

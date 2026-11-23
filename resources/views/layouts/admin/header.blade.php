@@ -1,4 +1,3 @@
-
 <nav class="navbar navbar-expand bg-secondary navbar-dark sticky-top px-4 py-0">
     <a href="{{ route('admin.dashboard') }}" class="navbar-brand d-flex d-lg-none me-4">
         <h2 class="text-primary mb-0">
@@ -20,6 +19,13 @@
             <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">
                 <a href="{{ route('admin.dashboard') }}" class="dropdown-item">Dashboard</a>
                 <a href="{{ route('guest.home') }}" class="dropdown-item">Lihat Halaman Guest</a>
+
+                <div class="dropdown-divider"></div>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="dropdown-item">Logout</button>
+                </form>
             </div>
         </div>
     </div>
