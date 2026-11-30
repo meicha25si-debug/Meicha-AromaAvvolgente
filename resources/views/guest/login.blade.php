@@ -73,6 +73,25 @@
             color: white;
         }
 
+
+        .btn-google {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: white;
+            color: #444;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+        .btn-google:hover {
+            background: #f5f5f5;
+            color: #46200b;
+            text-decoration: none;
+        }
         .login-links {
             text-align: center;
             margin-top: 20px;
@@ -130,11 +149,20 @@
                     placeholder="Masukkan password" required>
             </div>
 
+            <div class="text-right mb-3">
+                <a href="{{ route('password.request') }}" style="color: #8b4513;">
+                    Lupa Password?
+                </a>
+            </div>
+
             <button type="submit" class="btn btn-login">
                 Login
             </button>
         </form>
 
+        <a href="{{ route('redirect.google') }}" class="btn-google">
+            <i class="fa fa-google"></i> Login dengan Google
+        </a>
         <div class="login-links">
             <p>Belum punya akun?
                 <a href="{{ route('register') }}">Daftar sekarang</a>
@@ -152,3 +180,6 @@
 
 </body>
 </html>
+
+
+

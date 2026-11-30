@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
@@ -18,9 +18,32 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.process');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.process');
 
+
+ // Password Reset
+Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])
+    ->name('password.request');
+
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
+    ->name('password.email');
+
+    // Reset password
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])
+    ->name('password.reset');
+
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->name('password.update');
+
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])
+    ->name('password.reset');
+
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->name('password.update');
+
+
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
 
 // Halaman Admin dan seluruh CRUD
 Route::middleware(['auth', 'checkrole:Super Admin'])->group(function () {
@@ -42,3 +65,13 @@ Route::middleware(['auth', 'checkrole:Super Admin'])->group(function () {
     Route::resource('user', UserController::class);
 
 });
+Route::get('/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get('/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');
+
+
+
