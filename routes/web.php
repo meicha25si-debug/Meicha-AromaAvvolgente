@@ -7,9 +7,14 @@ use App\Http\Controllers\KategoriKueController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
+use App\Models\ProdukKue;
 
 // Halaman Guest
-Route::view('/', 'guest.home')->name('guest.home');
+Route::get('/', function () {
+    $produkKues = ProdukKue::with('images')->latest()->get();
+
+    return view('guest.home', compact('produkKues'));
+})->name('guest.home');
 
 // Authentication
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -72,6 +77,7 @@ Route::get('/auth/redirect-google',
 Route::get('/google/callback',
     [AuthController::class, 'handleGoogleCallback']
 )->name('google.callback');
+
 
 
 

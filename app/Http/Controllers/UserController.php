@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
@@ -46,33 +47,45 @@ class UserController extends Controller
         return view('admin.user.edit', compact('user'));
     }
 
-    public function update(Request $request, string $id)
-    {
-        $user = User::findOrFail($id);
+    
+public function update(Request $request, string $id)
+{
+    $user = User::findOrFail($id);
 
-        $data = $request->validate([
-            'name' => ['required', 'string', 'max:100'],
-            'email' => [
-                'required',
-                'email',
-                Rule::unique('users', 'email')->ignore($user->id),
-            ],
-            'role' => ['required', Rule::in(['Super Admin', 'mitra'])],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-        ]);
+    $data = $request->validate([
+        'name' => ['required', 'string', 'max:100'],
+        'email' => [
+            'required',
+            'email',
+            Rule::unique('users', 'email')->ignore($user->id),
+        ],
+        'role' => ['required', Rule::in(['Super Admin', 'mitra'])],
+        'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+        'profile_picture' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+    ]);
 
-        if (!empty($data['password'])) {
-            $data['password'] = Hash::make($data['password']);
-        } else {
-            unset($data['password']);
+    if (!empty($data['password'])) {
+        $data['password'] = Hash::make($data['password']);
+    } else {
+        unset($data['password']);
+    }
+
+    if ($request->hasFile('profile_picture')) {
+        if ($user->profile_picture) {
+            Storage::disk('public')->delete($user->profile_picture);
         }
 
-        $user->update($data);
-
-        return redirect()
-            ->route('user.index')
-            ->with('success', 'Data user berhasil diperbarui.');
+        $data['profile_picture'] = $request->file('profile_picture')
+            ->store('profile_pictures', 'public');
     }
+
+    $user->update($data);
+
+    return redirect()
+        ->route('user.index')
+        ->with('success', 'Data user berhasil diperbarui.');
+}
+
 
     public function destroy(string $id)
     {

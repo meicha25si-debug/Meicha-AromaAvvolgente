@@ -97,13 +97,11 @@ class AuthController extends Controller
             ->with('success', 'Registrasi berhasil! Namun link reset password belum dapat dikirim. Silakan coba fitur Lupa Password.');
     }
 
-    // Mengarahkan pengguna ke halaman Login Google
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
     }
 
-    // Menangani callback dari Google
     public function handleGoogleCallback()
     {
         try {

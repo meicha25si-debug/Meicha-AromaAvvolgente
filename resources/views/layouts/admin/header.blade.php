@@ -12,8 +12,20 @@
     <div class="navbar-nav align-items-center ms-auto">
         <div class="nav-item dropdown">
             <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                <i class="fa fa-user me-lg-2"></i>
-                <span class="d-none d-lg-inline-flex">Administrator</span>
+                @if (Auth::user() && Auth::user()->profile_picture)
+    <img src="{{ asset('storage/' . Auth::user()->profile_picture) }}"
+         alt="Foto Profil"
+         class="rounded-circle me-lg-2"
+         width="35"
+         height="35"
+         style="object-fit: cover;">
+@else
+    <i class="fa fa-user me-lg-2"></i>
+@endif
+
+<span class="d-none d-lg-inline-flex">
+    {{ Auth::user()->name ?? 'Administrator' }}
+</span>
             </a>
 
             <div class="dropdown-menu dropdown-menu-end bg-secondary border-0 rounded-0 rounded-bottom m-0">

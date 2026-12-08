@@ -15,19 +15,34 @@
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Nama Kue</th>
-                        <th>Kategori</th>
-                        <th>Harga</th>
-                        <th>Stok</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+        <tr>
+        <th>No.</th>
+        <th>Foto Produk</th>
+        <th>Nama Kue</th>
+        <th>Kategori</th>
+        <th>Harga</th>
+        <th>Stok</th>
+        <th>Aksi</th>
+         </tr>
+             </thead>
+
                 <tbody>
                     @forelse ($produkKues as $produkKue)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
+        <td>
+    <div class="d-flex flex-wrap gap-2">
+        @forelse ($produkKue->images as $image)
+            <img src="{{ asset('storage/' . $image->path) }}"
+                 alt="{{ $produkKue->nama_kue }}"
+                 width="65" height="65"
+                 style="object-fit: cover; border-radius: 8px;">
+        @empty
+            <span class="text-muted">Belum ada foto</span>
+        @endforelse
+    </div>
+</td>
+
                         <td>{{ $produkKue->nama_kue }}</td>
                         <td>{{ $produkKue->kategori }}</td>
                         <td>Rp {{ number_format($produkKue->harga, 0, ',', '.') }}</td>
@@ -49,7 +64,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="6" class="text-center">
+                        <td colspan="7" class="text-center">
                             Belum ada data produk kue.
                         </td>
                     </tr>
@@ -60,3 +75,4 @@
     </div>
 </div>
 @endsection
+

@@ -38,7 +38,7 @@
                     <h4 class="mb-2">Edit Produk Kue</h4>
                     <p>Perbarui informasi produk kue.</p>
 
-                    <form action="{{ route('produk-kue.update', $produkKue) }}" method="POST">
+                   <form action="{{ route('produk-kue.update', $produkKue) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -105,6 +105,31 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+
+                        <div class="mb-3">
+    <label for="images" class="form-label">Tambah Foto Produk</label>
+
+    <input
+        type="file"
+        name="images[]"
+        id="images"
+        class="form-control"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+
+    <small class="text-muted">
+        Kamu bisa menambahkan beberapa foto sekaligus. Maksimal 2 MB per foto.
+    </small>
+
+    @error('images')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+
+    @error('images.*')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+    </div>
 
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-save me-2"></i>Simpan Perubahan

@@ -7,7 +7,7 @@
     <div class="bg-secondary rounded p-4">
         <h4 class="mb-4">Edit User</h4>
 
-        <form action="{{ route('user.update', $user->id) }}" method="POST">
+        <form action="{{ route('user.update', $user->id) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -28,6 +28,34 @@
                        class="form-control"
                        value="{{ old('email', $user->email) }}" required>
                 @error('email')
+                    <small class="text-danger">{{ $message }}</small>
+                @enderror
+            </div>
+
+            <div class="mb-3">
+                <label for="profile_picture" class="form-label">Foto Profil</label>
+
+                @if ($user->profile_picture)
+                    <div class="mb-2">
+                        <img src="{{ asset('storage/' . $user->profile_picture) }}"
+                             alt="Foto Profil"
+                             width="100"
+                             height="100"
+                             style="object-fit: cover; border-radius: 50%;">
+                    </div>
+                @endif
+
+                <input type="file"
+                       name="profile_picture"
+                       id="profile_picture"
+                       class="form-control"
+                       accept="image/jpeg,image/png,image/webp">
+
+                <small class="text-muted">
+                    Format JPG, JPEG, PNG, WEBP. Maksimal 2 MB.
+                </small>
+
+                @error('profile_picture')
                     <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>

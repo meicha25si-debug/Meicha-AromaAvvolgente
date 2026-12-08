@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 
 <head>
@@ -235,102 +235,35 @@
       </div>
       <div class="container">
         <div class="chocolate_container">
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate1.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate2.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate3.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate1.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate2.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
-          <div class="box">
-            <div class="img-box">
-              <img src="{{ asset('guest/images/chocolate3.png') }}" alt="">
-            </div>
-            <div class="detail-box">
-              <h6>
-                Yummy <span>chocolate</span>
-              </h6>
-              <h5>
-                $5.0
-              </h5>
-              <a href="">
-                BUY NOW
-              </a>
-            </div>
-          </div>
+          @forelse ($produkKues as $produkKue)
+    <div class="box">
+        <div class="img-box" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:10px;">
+            @forelse ($produkKue->images as $image)
+                <img src="{{ asset('storage/' . $image->path) }}"
+                     alt="{{ $produkKue->nama_kue }}"
+                     style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
+            @empty
+                <span>Belum ada foto</span>
+            @endforelse
+        </div>
+
+        <div class="detail-box">
+            <h6>
+                {{ $produkKue->nama_kue }}
+                <span>{{ $produkKue->kategori }}</span>
+            </h6>
+            <h5>
+                Rp {{ number_format($produkKue->harga, 0, ',', '.') }}
+            </h5>
+        </div>
+    </div>
+@empty
+    <div class="box">
+        <div class="detail-box">
+            <h6>Belum ada produk kue.</h6>
+        </div>
+    </div>
+@endforelse
         </div>
       </div>
     </section>
@@ -632,7 +565,7 @@
       <div class="col-md-11 col-lg-8 mx-auto">
         <p>
           &copy; <span id="displayYear"></span> All Rights Reserved By
-          Aroma Avvolgente — Project Akhir
+          Aroma Avvolgente â€” Project Akhir
         </p>
       </div>
     </div>

@@ -38,7 +38,7 @@
                     <h4 class="mb-2">Tambah Produk Kue</h4>
                     <p>Masukkan informasi produk kue baru.</p>
 
-                    <form action="{{ route('produk-kue.store') }}" method="POST">
+                    <form action="{{ route('produk-kue.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
 
                         <div class="mb-3">
@@ -105,6 +105,29 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+
+                        <div class="mb-3">
+    <label for="images" class="form-label">Foto Produk Kue</label>
+    <input
+        type="file"
+        name="images[]"
+        id="images"
+        class="form-control"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+    <small class="text-muted">
+        Pilih lebih dari satu foto. Format JPG, JPEG, PNG, WEBP. Maksimal 2 MB per foto.
+    </small>
+
+    @error('images')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+
+    @error('images.*')
+        <div class="text-danger">{{ $message }}</div>
+    @enderror
+</div>
 
                         <button type="submit" class="btn btn-primary">
                             <i class="fa fa-save me-2"></i>Simpan Produk

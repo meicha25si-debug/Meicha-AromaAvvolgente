@@ -29,9 +29,23 @@ class ProdukKueController extends Controller
             'kategori' => 'required|string|max:100',
             'harga' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
+            'images' => 'nullable|array',
+            'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $produkKue = ProdukKue::create($validated);
+        $produkKue = ProdukKue::create(
+        collect($validated)->except('images')->all()
+        );
+
+        if ($request->hasFile('images')) {
+        foreach ($request->file('images') as $image) {
+        $path = $image->store('produk_kue_images', 'public');
+
+        $produkKue->images()->create([
+            'path' => $path,
+        ]);
+      }
+    }
 
         if ($produkKue->stok <= 5) {
             $this->sendLowStockNotification($produkKue);
@@ -47,27 +61,42 @@ class ProdukKueController extends Controller
         return view('admin.produk-kue.edit', compact('produkKue'));
     }
 
-    public function update(Request $request, ProdukKue $produkKue)
-    {
-        $validated = $request->validate([
-            'nama_kue' => 'required|string|max:255',
-            'kategori' => 'required|string|max:100',
-            'harga' => 'required|numeric|min:0',
-            'stok' => 'required|integer|min:0',
-        ]);
+   public function update(Request $request, ProdukKue $produkKue)
+{
+    $validated = $request->validate([
+        'nama_kue' => 'required|string|max:255',
+        'kategori' => 'required|string|max:100',
+        'harga' => 'required|numeric|min:0',
+        'stok' => 'required|integer|min:0',
+        'images' => 'nullable|array',
+        'images.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048',
+    ]);
 
-        $stokSebelumnya = $produkKue->stok;
+    $stokSebelumnya = $produkKue->stok;
 
-        $produkKue->update($validated);
+    $produkKue->update(
+        collect($validated)->except('images')->all()
+    );
 
-        if ($stokSebelumnya > 5 && $produkKue->stok <= 5) {
-            $this->sendLowStockNotification($produkKue);
+    // Menyimpan foto tambahan
+    if ($request->hasFile('images')) {
+        foreach ($request->file('images') as $image) {
+            $path = $image->store('produk_kue_images', 'public');
+
+            $produkKue->images()->create([
+                'path' => $path,
+            ]);
         }
-
-        return redirect()
-            ->route('produk-kue.index')
-            ->with('success', 'Produk kue berhasil diperbarui!');
     }
+
+    if ($stokSebelumnya > 5 && $produkKue->stok <= 5) {
+        $this->sendLowStockNotification($produkKue);
+    }
+
+    return redirect()
+        ->route('produk-kue.index')
+        ->with('success', 'Produk kue berhasil diperbarui!');
+}
 
     public function destroy(ProdukKue $produkKue)
     {
