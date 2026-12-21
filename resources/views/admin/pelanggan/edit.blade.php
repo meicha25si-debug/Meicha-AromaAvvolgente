@@ -1,4 +1,4 @@
-﻿
+
 @extends('layouts.admin.app')
 
 @section('title', 'Edit Pelanggan | Aroma Avvolgente')
@@ -16,28 +16,16 @@
             @method('PUT')
 
             <div class="mb-3">
-                <label for="first_name" class="form-label">Nama Depan</label>
+                <label for="first_name" class="form-label">Nama Pelanggan</label>
                 <input type="text" name="first_name" id="first_name"
                     class="form-control @error('first_name') is-invalid @enderror"
-                    value="{{ old('first_name', $pelanggan->first_name) }}"
+                    value="{{ old('first_name', trim($pelanggan->first_name . ' ' . $pelanggan->last_name)) }}"
                     maxlength="100" required>
                 @error('first_name')
                     <div class="invalid-feedback">{{ $message }}</div>
                 @enderror
             </div>
-
-            <div class="mb-3">
-                <label for="last_name" class="form-label">Nama Belakang</label>
-                <input type="text" name="last_name" id="last_name"
-                    class="form-control @error('last_name') is-invalid @enderror"
-                    value="{{ old('last_name', $pelanggan->last_name) }}"
-                    maxlength="100" required>
-                @error('last_name')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-            </div>
-
-            <div class="mb-3">
+<div class="mb-3">
                 <label for="birthday" class="form-label">Tanggal Lahir</label>
                 <input type="date" name="birthday" id="birthday"
                     class="form-control @error('birthday') is-invalid @enderror"

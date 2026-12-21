@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Pelanggan;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 use Illuminate\Support\Facades\Hash;
@@ -51,12 +53,15 @@ class AuthController extends Controller
 
     // Proses register pelanggan
     public function register(Request $request)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8|confirmed',
-        ]);
+{
+    $data = $request->validate([
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|unique:users,email',
+        'password' => 'required|min:8|confirmed',
+    ]);
+
+    // Membuat akun dan profil pelanggan dalam satu transaksi.
+    $user = DB::transaction(function () use ($data) {
 
         $user = User::create([
             'name' => $data['name'],
@@ -65,83 +70,116 @@ class AuthController extends Controller
             'role' => 'pelanggan',
         ]);
 
-        try {
-            $status = Password::sendResetLink([
-                'email' => $user->email,
-            ]);
-        } catch (\Throwable $e) {
-            Log::warning('Gagal mengirim link reset password setelah registrasi', [
-                'user_id' => $user->id,
-                'message' => $e->getMessage(),
-            ]);
+        $nameParts = explode(' ', trim($data['name']), 2);
 
-            $status = null;
-        }
+        Pelanggan::create([
+            'user_id' => $user->id,
+            'first_name' => $nameParts[0],
+            'last_name' => $nameParts[1] ?? '',
+            'email' => $data['email'],
+        ]);
 
-        Auth::login($user);
-        $request->session()->regenerate();
+        return $user;
+    });
 
-        if ($status === Password::RESET_LINK_SENT) {
-            return redirect()->route('guest.home')
-                ->with('success', 'Registrasi berhasil! Link reset password telah dikirim ke email Anda.');
-        }
+    // Mengirim link reset password ke email pelanggan.
+    try {
+        $status = Password::sendResetLink([
+            'email' => $user->email,
+        ]);
+    } catch (\Throwable $e) {
+        Log::warning('Gagal mengirim link reset password', [
+            'user_id' => $user->id,
+            'message' => $e->getMessage(),
+        ]);
 
-        if ($status !== null) {
-            Log::warning('Gagal mengirim link reset password setelah registrasi', [
-                'user_id' => $user->id,
-                'status' => $status,
-            ]);
-        }
-
-        return redirect()->route('guest.home')
-            ->with('success', 'Registrasi berhasil! Namun link reset password belum dapat dikirim. Silakan coba fitur Lupa Password.');
+        $status = null;
     }
+
+    Auth::login($user);
+    $request->session()->regenerate();
+
+    if ($status === Password::RESET_LINK_SENT) {
+        return redirect()->route('guest.home')
+            ->with('success', 'Registrasi berhasil! Link reset password telah dikirim ke email Anda.');
+    }
+
+    return redirect()->route('guest.home')
+        ->with('success', 'Registrasi berhasil! Selamat datang di Aroma Avvolgente.');
+}
 
     public function redirectToGoogle()
     {
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback()
-    {
-        try {
-            $googleUser = Socialite::driver('google')->user();
+   public function handleGoogleCallback()
+{
+    try {
+        $googleUser = Socialite::driver('google')->user();
 
-            if (!$googleUser->getEmail()) {
-                return redirect()->route('login')
-                    ->withErrors(['email' => 'Google tidak memberikan alamat email.']);
-            }
+        if (!$googleUser->getEmail()) {
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Google tidak memberikan alamat email.']);
+        }
 
-            $user = User::where('email', $googleUser->getEmail())->first();
+        $user = DB::transaction(function () use ($googleUser) {
+            $email = $googleUser->getEmail();
+
+            $user = User::where('email', $email)->first();
 
             if (!$user) {
                 $user = User::create([
                     'name' => $googleUser->getName() ?: 'Pengguna Google',
-                    'email' => $googleUser->getEmail(),
+                    'email' => $email,
                     'password' => Hash::make(Str::random(32)),
                     'role' => 'pelanggan',
                 ]);
             }
 
-            Auth::login($user);
-            request()->session()->regenerate();
+            // Buat atau hubungkan profil pelanggan untuk akun pelanggan.
+            if ($user->role === 'pelanggan') {
+                $pelanggan = Pelanggan::where('email', $email)->first();
 
-            if ($user->role === 'Super Admin') {
-                return redirect()->route('admin.dashboard');
+                if (!$pelanggan) {
+                    $nameParts = explode(' ', trim($user->name), 2);
+
+                    Pelanggan::create([
+                        'user_id' => $user->id,
+                        'first_name' => $nameParts[0],
+                        'last_name' => $nameParts[1] ?? '',
+                        'email' => $email,
+                    ]);
+                } elseif (!$pelanggan->user_id) {
+                    $pelanggan->update([
+                        'user_id' => $user->id,
+                    ]);
+                }
             }
 
-            return redirect()->route('guest.home')
-                ->with('success', 'Login dengan Google berhasil!');
-        } catch (\Throwable $e) {
-    Log::error('Google Login Error', [
-        'message' => $e->getMessage(),
-        'exception' => get_class($e),
-    ]);
+            return $user;
+        });
 
-    return redirect()->route('login')
-        ->withErrors(['email' => 'Login Google gagal. Silakan coba kembali.']);
-}
+        Auth::login($user);
+        request()->session()->regenerate();
+
+        if ($user->role === 'Super Admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return redirect()->route('guest.home')
+            ->with('success', 'Login dengan Google berhasil!');
+
+    } catch (\Throwable $e) {
+        Log::error('Google Login Error', [
+            'message' => $e->getMessage(),
+            'exception' => get_class($e),
+        ]);
+
+        return redirect()->route('login')
+            ->withErrors(['email' => 'Login Google gagal. Silakan coba kembali.']);
     }
+}
     // Proses logout
 
     // Menampilkan halaman lupa password

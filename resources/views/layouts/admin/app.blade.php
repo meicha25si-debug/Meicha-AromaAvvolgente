@@ -14,6 +14,7 @@
     <link href="{{ asset('admin-template/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css') }}" rel="stylesheet">
     <link href="{{ asset('admin-template/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('admin-template/css/style.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
     <div class="container-fluid position-relative d-flex p-0">
@@ -23,28 +24,7 @@
             @include('layouts.admin.header')
 
             <div class="container-fluid pt-4 px-4">
-                @if (session('success'))
-                    <div class="alert alert-success">
-                        {{ session('success') }}
-                    </div>
-                @endif
-
-                @if (session('error'))
-                    <div class="alert alert-danger">
-                        {{ session('error') }}
-                    </div>
-                @endif
-
-                @if ($errors->any())
-                    <div class="alert alert-danger">
-                        <strong>Periksa kembali data yang dimasukkan:</strong>
-                        <ul class="mb-0">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
+                                <x-alert />
 
                 @yield('content')
             </div>
@@ -62,6 +42,7 @@
     <script src="{{ asset('admin-template/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('admin-template/js/main.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>
 

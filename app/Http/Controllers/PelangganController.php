@@ -9,7 +9,15 @@ class PelangganController extends Controller
 {
     public function index()
     {
-        $pelanggans = Pelanggan::latest('created_at')->get();
+        $pelanggans = Pelanggan::with([
+            'pesanans' => function ($query) {
+                $query->with('detailPesanans')
+                    ->latest('created_at')
+                    ->limit(1);
+            }
+        ])
+            ->latest('created_at')
+            ->get();
 
         return view('admin.pelanggan.index', compact('pelanggans'));
     }
@@ -45,13 +53,19 @@ class PelangganController extends Controller
     public function update(Request $request, Pelanggan $pelanggan)
     {
         $validated = $request->validate([
-            'first_name' => 'required|string|max:100',
-            'last_name' => 'required|string|max:100',
+            'first_name' => 'required|string|max:200',
             'birthday' => 'nullable|date',
             'gender' => 'nullable|in:Male,Female,Other',
             'email' => 'required|email|unique:pelanggan,email,' . $pelanggan->pelanggan_id . ',pelanggan_id',
             'phone' => 'nullable|string|max:20',
         ]);
+
+        $nama = preg_split('/\s+/', trim($validated['first_name']), 2);
+
+        $validated['first_name'] = substr($nama[0], 0, 100);
+        $validated['last_name'] = isset($nama[1])
+            ? substr($nama[1], 0, 100)
+            : '';
 
         $pelanggan->update($validated);
 

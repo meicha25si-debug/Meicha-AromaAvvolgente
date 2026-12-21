@@ -23,13 +23,15 @@
                 <i class="fa fa-birthday-cake me-2"></i>Produk Kue
             </a>
 
-            <a href="{{ url('/kategori-kue') }}" class="nav-item nav-link">
-                <i class="fa fa-list me-2"></i>Kategori Kue
-            </a>
 
+
+            <a href="{{ route('admin.pesanan.index') }}" class="nav-item nav-link">
+                <i class="fa fa-shopping-cart me-2"></i>Pesanan
+            </a>
             <a href="{{ url('/user') }}" class="nav-item nav-link">
                 <i class="fa fa-user me-2"></i>User
             </a>
         </div>
     </nav>
 </div>
+

@@ -1,4 +1,4 @@
-body {
+﻿body {
   font-family: "Poppins", sans-serif;
   color: #0c0c0c;
   background-color: #ffffff;
@@ -1037,3 +1037,372 @@ a:focus {
   color: inherit;
 }
 /*# sourceMappingURL=style.css.map */
+/* Perapian navbar Aroma Avvolgente */
+.quote_btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: nowrap;
+}
+
+.quote_btn-container > a {
+    margin: 0 5px !important;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.quote_btn-container form {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.quote_btn-container .btn-link {
+    color: #000;
+    padding: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+
+/* Katalog produk Aroma Avvolgente */
+.chocolate_section .category-group {
+    margin-bottom: 45px;
+}
+
+.chocolate_section .category-title {
+    text-align: center;
+    font-weight: 700;
+    text-transform: capitalize;
+    margin: 25px 0;
+    color: #46200b;
+}
+
+.chocolate_section .produk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.chocolate_section .produk-card {
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #eee;
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0 0 8px rgba(0,0,0,.06);
+}
+
+.chocolate_section .produk-image {
+    width: 100%;
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.chocolate_section .produk-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.chocolate_section .produk-detail {
+    width: 100%;
+    padding: 15px 5px 5px;
+    background: #fff;
+    color: #222;
+    opacity: 1;
+    visibility: visible;
+    margin-top: 0;
+}
+
+.chocolate_section .produk-detail h6 {
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.chocolate_section .produk-detail h5 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.chocolate_section .produk-detail button,
+.chocolate_section .produk-cart {
+    display: inline-block;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 13px;
+    background: #f7444e;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.chocolate_section .produk-detail button:hover,
+.chocolate_section .produk-cart:hover {
+    background: #46200b;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .chocolate_section .produk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .chocolate_section .produk-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+/* ==========================================
+   MODERN TESTIMONIAL - AROMA AVVOLGENTE
+========================================== */
+
+.testimonial-modern {
+    padding: 85px 0 75px;
+    background: #fff8f1;
+    color: #492515;
+    overflow: hidden;
+}
+
+.testimonial-modern .testimonial-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.testimonial-subtitle {
+    display: inline-block;
+    color: #bd7944;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.testimonial-heading h2 {
+    color: #69351f;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.testimonial-heading h3 {
+    color: #85482b;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.testimonial-heading p {
+    color: #795b4c;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.testimonial-line {
+    width: 90px;
+    height: 3px;
+    background: #dca16c;
+    margin: 18px auto;
+    border-radius: 5px;
+}
+
+.testimonial-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    flex: 1;
+    min-width: 0;
+}
+
+.testimonial-card {
+    position: relative;
+    background: #fffdfb;
+    border: 1px solid #f4e8dc;
+    border-radius: 24px;
+    padding: 28px 25px 22px;
+    min-height: 300px;
+    box-shadow: 0 8px 25px rgba(91, 49, 27, 0.09);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(91, 49, 27, 0.14);
+}
+
+.testimonial-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-avatar {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5dfca;
+    border: 4px solid #fff0e2;
+    color: #78432b;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.testimonial-profile h4 {
+    color: #492515;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 3px;
+}
+
+.testimonial-profile span {
+    color: #bd7944;
+    font-size: 14px;
+}
+
+.testimonial-stars {
+    color: #efa91b;
+    font-size: 21px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+.testimonial-quote {
+    position: absolute;
+    right: 22px;
+    top: 15px;
+    color: #f8ddc4;
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: 1;
+}
+
+.testimonial-message {
+    color: #594034;
+    font-size: 15px;
+    line-height: 1.8;
+    font-style: italic;
+    margin: 28px 0 20px;
+    min-height: 105px;
+}
+
+.testimonial-card-footer {
+    border-top: 1px solid #f0ddca;
+    padding-top: 14px;
+    color: #ad7048;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.testimonial-arrow {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #f8dfc5;
+    color: #65351f;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.testimonial-arrow:hover {
+    background: #754027;
+    color: #fff;
+}
+
+.testimonial-bottom {
+    max-width: 850px;
+    margin: 45px auto 0;
+    padding: 22px;
+    border-radius: 40px;
+    background: #fce5ce;
+    color: #754027;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.testimonial-bottom span {
+    color: #bd7944;
+    padding: 0 12px;
+    font-size: 22px;
+}
+
+@media (max-width: 991px) {
+    .testimonial-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonial-card:nth-child(3) {
+        display: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .testimonial-modern {
+        padding: 60px 0;
+    }
+
+    .testimonial-heading h2 {
+        font-size: 36px;
+    }
+
+    .testimonial-heading h3 {
+        font-size: 19px;
+    }
+
+    .testimonial-track {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-card:nth-child(2),
+    .testimonial-card:nth-child(3) {
+        display: none;
+    }
+
+    .testimonial-card {
+        min-height: 280px;
+    }
+
+    .testimonial-arrow {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .testimonial-bottom {
+        font-size: 14px;
+        padding: 18px 12px;
+    }
+}

@@ -23,13 +23,22 @@
                 <i class="fa fa-birthday-cake me-2"></i>Produk Kue
             </a>
 
-            <a href="{{ url('/kategori-kue') }}" class="nav-item nav-link">
-                <i class="fa fa-list me-2"></i>Kategori Kue
+
+            <a href="{{ route('admin.pesanan.index') }}" class="nav-item nav-link">
+                <i class="fa fa-shopping-cart me-2"></i>Pesanan
             </a>
 
+            <a href="{{ route('admin.pesan-masukan.index') }}" class="nav-item nav-link">
+                <i class="fa fa-envelope me-2"></i>Pesan & Masukan
+            </a>
+
+            <a href="{{ route('admin.testimonials.index') }}" class="nav-item nav-link">
+                <i class="fa fa-star me-2"></i>Testimonial
+            </a>
             <a href="{{ url('/user') }}" class="nav-item nav-link">
                 <i class="fa fa-user me-2"></i>User
             </a>
         </div>
     </nav>
 </div>
+

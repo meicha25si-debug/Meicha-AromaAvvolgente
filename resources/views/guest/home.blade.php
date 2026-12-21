@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 
 <head>
@@ -48,40 +48,55 @@
               <img src="{{ asset('guest/images/logo.svg') }}" alt="Logo Aroma Avvolgente" style="height:42px;width:42px;margin-right:10px;">
               <span>Aroma Avvolgente</span>
             </a>
-            </a>
+            
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
               <span class=""> </span>
             </button>
 
-            <div class="collapse navbar-collapse " id="navbarSupportedContent">
-              <ul class="navbar-nav ml-auto">
-                <li class="nav-item active">
-                  <a class="nav-link" href="{{ url('/') }}">Home <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{{ url('/#about') }}"> About</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{{ url('/#chocolate') }}">Chocolates</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{{ url('/#testimonial') }}">Testimonial</a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="{{ url('/#contact') }}">Contact Us</a>
-                </li>
-              </ul>
-              <div class="quote_btn-container">
-                <form class="form-inline">
-                  <button class="btn  my-2 my-sm-0 nav_search-btn" type="submit">
-                    <i class="fa fa-search" aria-hidden="true"></i>
-                  </button>
-                </form>
-                <a href="">
-                  <i class="fa fa-user" aria-hidden="true"></i>
-                </a>
-              </div>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url('/#about') }}">About</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ url('/#chocolate') }}">Chocolates</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('cart.index') }}">
+                <i class="fa fa-shopping-cart"></i> Keranjang
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('pesanan.index') }}">
+                <i class="fa fa-list"></i> Pesanan Saya
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('login') }}">Admin</a>
+        </li>
+
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="menuLainnya"
+               role="button" data-toggle="dropdown" aria-haspopup="true"
+               aria-expanded="false">
+                Lainnya
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="menuLainnya">
+                <a class="dropdown-item" href="{{ url('/#contact') }}">Contact Us</a>
+                <a class="dropdown-item" href="{{ url('/#testimonial') }}">Testimonial</a>
+                @auth
+                    <div class="dropdown-divider"></div>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="dropdown-item">Logout</button>
+                    </form>
+                @endauth
             </div>
+        </li>
+    </ul>
+</div>
           </nav>
         </div>
       </header>
@@ -234,37 +249,62 @@
         </div>
       </div>
       <div class="container">
-        <div class="chocolate_container">
-          @forelse ($produkKues as $produkKue)
-    <div class="box">
-        <div class="img-box" style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:10px;">
-            @forelse ($produkKue->images as $image)
-                <img src="{{ asset('storage/' . $image->path) }}"
-                     alt="{{ $produkKue->nama_kue }}"
-                     style="width:100px; height:100px; object-fit:cover; border-radius:8px;">
-            @empty
-                <span>Belum ada foto</span>
-            @endforelse
-        </div>
+        @forelse ($produkKues->groupBy('kategori') as $kategori => $daftarProduk)
+          <div class="category-group">
+            <h3 class="category-title">{{ $kategori }}</h3>
 
-        <div class="detail-box">
-            <h6>
-                {{ $produkKue->nama_kue }}
-                <span>{{ $produkKue->kategori }}</span>
-            </h6>
-            <h5>
-                Rp {{ number_format($produkKue->harga, 0, ',', '.') }}
-            </h5>
-        </div>
-    </div>
-@empty
-    <div class="box">
-        <div class="detail-box">
-            <h6>Belum ada produk kue.</h6>
-        </div>
-    </div>
-@endforelse
-        </div>
+            <div class="produk-grid">
+              @foreach ($daftarProduk as $produkKue)
+                @forelse ($produkKue->images as $image)
+                  <div class="produk-card">
+                    <div class="produk-image">
+                      <img src="{{ asset('storage/' . $image->path) }}"
+                           alt="{{ $produkKue->nama_kue }}">
+                    </div>
+
+                    <div class="produk-detail">
+                      <h6>{{ $produkKue->nama_kue }}</h6>
+                      <h5>Rp {{ number_format($produkKue->harga, 0, ',', '.') }}</h5>
+
+                      @auth
+                        @if (auth()->user()->role === 'pelanggan')
+                          <form action="{{ route('cart.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="produk_kue_id" value="{{ $produkKue->id }}">
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" title="Tambah ke Keranjang">
+                              <i class="fa fa-shopping-cart"></i> Tambah ke Keranjang
+                            </button>
+                          </form>
+                        @else
+                          <a href="{{ route('login') }}" class="produk-cart">
+                            <i class="fa fa-shopping-cart"></i> Login Pelanggan
+                          </a>
+                        @endif
+                      @else
+                        <a href="{{ route('login') }}" class="produk-cart">
+                          <i class="fa fa-shopping-cart"></i> Login untuk Memesan
+                        </a>
+                      @endauth
+                    </div>
+                  </div>
+                @empty
+                  <div class="produk-card">
+                    <div class="produk-image">
+                      <span>Belum ada foto</span>
+                    </div>
+                    <div class="produk-detail">
+                      <h6>{{ $produkKue->nama_kue }}</h6>
+                      <h5>Rp {{ number_format($produkKue->harga, 0, ',', '.') }}</h5>
+                    </div>
+                  </div>
+                @endforelse
+              @endforeach
+            </div>
+          </div>
+        @empty
+          <p style="text-align:center;">Belum ada produk kue.</p>
+        @endforelse
       </div>
     </section>
 
@@ -304,92 +344,89 @@
 
     <!-- end offer section -->
 
-    <!-- client section -->
+    <!-- testimonial section -->
+    <section id="testimonial" class="testimonial-modern">
+        <div class="container">
 
-    <section id="testimonial" class="client_section">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-lg-4 ml-auto">
-            <div class="img-box sub_img-box">
-              <img src="{{ asset('guest/images/client-chocolate.png') }}" alt="">
+            <div class="testimonial-heading">
+                <span class="testimonial-subtitle">AROMA AVVOLGENTE</span>
+                <h2>Testimonial</h2>
+                <h3>Apa Kata Pelanggan Kami?</h3>
+                <div class="testimonial-line"></div>
+                <p>
+                    Terima kasih atas kepercayaan dan ulasan dari pelanggan kami.
+                    Kepuasan Anda adalah kebahagiaan kami!
+                </p>
             </div>
-          </div>
-          <div class="col-lg-6 px-0">
-            <div class="client_container">
-              <div class="heading_container">
-                <h2>
-                  Testimonial
-                </h2>
-              </div>
-              <div id="customCarousel2" class="carousel slide" data-ride="carousel">
-                <div class="carousel-inner">
-                  <div class="carousel-item active">
-                    <div class="box">
-                      <div class="img-box">
-                        <img src="{{ asset('guest/images/client-img.jpg') }}" alt="">
-                      </div>
-                      <div class="detail-box">
-                        <h4>
-                          Gero Miliya
-                        </h4>
-                        <p>
-                          long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has
-                        </p>
-                        <i class="fa fa-quote-left" aria-hidden="true"></i>
-                      </div>
+
+            <div class="testimonial-wrapper">
+    <button type="button" class="testimonial-arrow"
+            onclick="moveTestimonial(-1)" aria-label="Sebelumnya">
+        <i class="fa fa-chevron-left"></i>
+    </button>
+
+    <div class="testimonial-track" id="testimonialTrack"
+         style="display:flex; flex-wrap:nowrap; gap:22px; overflow-x:auto; scroll-behavior:smooth; flex:1; min-width:0;">
+
+        @forelse ($testimonials as $testimonial)
+            @php
+                $namaPelanggan = trim(
+                    ($testimonial->pelanggan->first_name ?? '') . ' ' .
+                    ($testimonial->pelanggan->last_name ?? '')
+                );
+
+                if ($namaPelanggan === '') {
+                    $namaPelanggan = $testimonial->pelanggan->user->name ?? 'Pelanggan';
+                }
+            @endphp
+
+            <div class="testimonial-card"
+                 style="flex:0 0 calc(33.333% - 15px); min-width:250px;">
+                <div class="testimonial-profile">
+                    <div class="testimonial-avatar">{{ strtoupper(substr($namaPelanggan, 0, 1)) }}</div>
+                    <div>
+                        <h4>{{ $namaPelanggan }}</h4>
+                        <span>Pelanggan</span>
+                        <div class="testimonial-stars">{{ str_repeat('★', $testimonial->rating) }}{{ str_repeat('☆', 5 - $testimonial->rating) }}</div>
                     </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="box">
-                      <div class="img-box">
-                        <img src="{{ asset('guest/images/client-img.jpg') }}" alt="">
-                      </div>
-                      <div class="detail-box">
-                        <h4>
-                          Gero Miliya
-                        </h4>
-                        <p>
-                          long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has
-                        </p>
-                        <i class="fa fa-quote-left" aria-hidden="true"></i>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="box">
-                      <div class="img-box">
-                        <img src="{{ asset('guest/images/client-img.jpg') }}" alt="">
-                      </div>
-                      <div class="detail-box">
-                        <h4>
-                          Gero Miliya
-                        </h4>
-                        <p>
-                          long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it haslong established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has
-                        </p>
-                        <i class="fa fa-quote-left" aria-hidden="true"></i>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-                <div class="carousel_btn-box">
-                  <a class="carousel-control-prev" href="#customCarousel2" role="button" data-slide="prev">
-                    <i class="fa fa-arrow-left" aria-hidden="true"></i>
-                    <span class="sr-only">Previous</span>
-                  </a>
-                  <a class="carousel-control-next" href="#customCarousel2" role="button" data-slide="next">
-                    <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                    <span class="sr-only">Next</span>
-                  </a>
-                </div>
-              </div>
+
+                <div class="testimonial-quote">“</div>
+                <p class="testimonial-message">{{ $testimonial->ulasan }}</p>
+                <div class="testimonial-card-footer">♡ Aroma Avvolgente</div>
             </div>
-          </div>
+        @empty
+            <div class="testimonial-card" style="flex:0 0 100%;">
+                <div class="testimonial-profile">
+                    <div class="testimonial-avatar">A</div>
+                    <div>
+                        <h4>Aroma Avvolgente</h4>
+                        <span>Testimonial</span>
+                    </div>
+                </div>
+                <p class="testimonial-message">
+                    Belum ada testimonial yang disetujui.
+                    Jadilah pelanggan pertama yang berbagi pengalaman!
+                </p>
+            </div>
+        @endforelse
+
+    </div>
+
+    <button type="button" class="testimonial-arrow"
+            onclick="moveTestimonial(1)" aria-label="Berikutnya">
+        <i class="fa fa-chevron-right"></i>
+    </button>
+</div>
+<div class="testimonial-bottom">
+                <span>â™¡</span>
+                Terima kasih telah memilih Aroma Avvolgente.
+                <span>â™¡</span>
+            </div>
+
         </div>
-      </div>
     </section>
-
-    <!-- end client section -->
+    <!-- end testimonial section -->
 
 
     <!-- contact section -->
@@ -404,21 +441,63 @@
                   Contact Us
                 </h2>
               </div>
-              <form action="">
-                <div>
-                  <input type="text" placeholder="Full Name " />
+              @if (session('success'))
+                <div class="alert alert-success">
+                  {{ session('success') }}
                 </div>
-                <div>
-                  <input type="text" placeholder="Phone number" />
+              @endif
+
+              @if ($errors->any())
+                <div class="alert alert-danger">
+                  <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                      <li>{{ $error }}</li>
+                    @endforeach
+                  </ul>
                 </div>
+              @endif
+
+              <form action="{{ route('contact.store') }}" method="POST">
+                @csrf
+
                 <div>
-                  <input type="email" placeholder="Email" />
+                  <input type="text" name="nama"
+                         placeholder="Full Name"
+                         value="{{ old('nama', auth()->user()->name) }}"
+                         required />
                 </div>
+
                 <div>
-                  <input type="text" class="message-box" placeholder="Message" />
+                  <input type="text" name="phone"
+                         placeholder="Phone Number"
+                         value="{{ old('phone') }}" />
                 </div>
-                <div class="d-flex ">
-                  <button>
+
+                <div>
+                  <input type="email" name="email"
+                         placeholder="Email"
+                         value="{{ old('email', auth()->user()->email) }}"
+                         required />
+                </div>
+
+                <div>
+                  <select name="kategori" class="form-control" required>
+                    <option value="">Pilih Kategori Pesan</option>
+                    <option value="Pertanyaan" {{ old('kategori') == 'Pertanyaan' ? 'selected' : '' }}>Pertanyaan</option>
+                    <option value="Kritik" {{ old('kategori') == 'Kritik' ? 'selected' : '' }}>Kritik</option>
+                    <option value="Saran" {{ old('kategori') == 'Saran' ? 'selected' : '' }}>Saran</option>
+                    <option value="Keluhan" {{ old('kategori') == 'Keluhan' ? 'selected' : '' }}>Keluhan</option>
+                  </select>
+                </div>
+
+                <div>
+                  <textarea name="pesan" class="message-box"
+                            placeholder="Write your message"
+                            required>{{ old('pesan') }}</textarea>
+                </div>
+
+                <div class="d-flex">
+                  <button type="submit">
                     SEND NOW
                   </button>
                 </div>
@@ -565,7 +644,7 @@
       <div class="col-md-11 col-lg-8 mx-auto">
         <p>
           &copy; <span id="displayYear"></span> All Rights Reserved By
-          Aroma Avvolgente â€” Project Akhir
+          Aroma Avvolgente ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Project Akhir
         </p>
       </div>
     </div>
@@ -583,6 +662,41 @@
   <!-- Google Map -->
 <!-- End Google Map -->
 
+
+<script>
+    function moveTestimonial(direction) {
+        const track = document.getElementById('testimonialTrack');
+
+        if (!track) return;
+
+        const card = track.querySelector('.testimonial-card');
+        if (!card) return;
+
+        const distance = card.offsetWidth + 22;
+
+        track.scrollBy({
+            left: direction * distance,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

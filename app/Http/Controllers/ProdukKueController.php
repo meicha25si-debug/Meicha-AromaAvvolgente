@@ -10,11 +10,28 @@ use Illuminate\Support\Facades\Log;
 
 class ProdukKueController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $produkKues = ProdukKue::latest()->get();
+        $query = ProdukKue::with('images');
 
-        return view('admin.produk-kue.index', compact('produkKues'));
+        // Pencarian berdasarkan nama kue
+        if ($request->filled('search')) {
+            $query->where('nama_kue', 'like', '%' . $request->search . '%');
+        }
+
+        // Filter berdasarkan kategori
+        if ($request->filled('kategori')) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $produkKues = $query->latest()->paginate(10)->withQueryString();
+
+        $kategoris = ProdukKue::select('kategori')
+            ->distinct()
+            ->orderBy('kategori')
+            ->pluck('kategori');
+
+        return view('admin.produk-kue.index', compact('produkKues', 'kategoris'));
     }
 
     public function create()

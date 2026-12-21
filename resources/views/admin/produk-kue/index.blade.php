@@ -1,4 +1,4 @@
-﻿@extends('layouts.admin.app')
+@extends('layouts.admin.app')
 
 @section('title', 'Data Produk Kue | Aroma Avvolgente')
 
@@ -10,6 +10,43 @@
             <a href="{{ route('produk-kue.create') }}" class="btn btn-primary">
                 <i class="fa fa-plus me-2"></i>Tambah Produk Kue
             </a>
+        </div>
+
+        <form action="{{ route('produk-kue.index') }}" method="GET" class="mb-4">
+            <div class="row g-2">
+                <div class="col-md-5">
+                    <input type="text"
+                           name="search"
+                           class="form-control"
+                           placeholder="Cari nama produk kue..."
+                           value="{{ request('search') }}">
+                </div>
+
+                <div class="col-md-4">
+                    <select name="kategori" class="form-select">
+                        <option value="">Semua Kategori</option>
+                        @foreach ($kategoris as $kategori)
+                            <option value="{{ $kategori }}"
+                                {{ request('kategori') == $kategori ? 'selected' : '' }}>
+                                {{ $kategori }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search me-1"></i> Cari
+                    </button>
+                    <a href="{{ route('produk-kue.index') }}" class="btn btn-light">
+                        Reset
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <div class="mb-3 text-muted">
+            Menampilkan {{ $produkKues->count() }} dari {{ $produkKues->total() }} produk.
         </div>
 
         <div class="table-responsive">
@@ -72,7 +109,10 @@
                 </tbody>
             </table>
         </div>
+
+        <div class="d-flex justify-content-center mt-4">
+            {{ $produkKues->links('pagination::bootstrap-5') }}
+        </div>
     </div>
 </div>
 @endsection
-
