@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -43,7 +43,7 @@
 <div class="container">
     <div class="reset-card">
         <div class="text-center mb-4">
-            <img src="{{ asset('guest/images/logo.svg') }}" alt="Aroma Avvolgente" style="width: 100px;">
+            <img src="{{ asset('guest/images/logo-bakery.webp') }}" alt="Aroma Avvolgente" style="width: 100px;">
         </div>
 
         <h3 class="brand-title">Reset Password</h3>

@@ -93,7 +93,7 @@
             <div class="container-fluid">
                 <nav class="navbar navbar-expand-lg custom_nav-container">
                     <a class="navbar-brand d-flex align-items-center" href="{{ url('/') }}">
-                        <img src="{{ asset('guest/images/logo.svg') }}"
+                        <img src="{{ asset('guest/images/logo-bakery.webp') }}"
                              alt="Logo Aroma Avvolgente"
                              style="height:42px;width:42px;margin-right:10px;">
                         <span>Aroma Avvolgente</span>

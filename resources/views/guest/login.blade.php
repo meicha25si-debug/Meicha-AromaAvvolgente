@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
@@ -115,7 +115,7 @@
     <div class="login-card">
 
         <div class="login-logo">
-            <img src="{{ asset('guest/images/logo.svg') }}" alt="Logo">
+            <img src="{{ asset('guest/images/logo-bakery.webp') }}" alt="Logo">
             <h3>Aroma Avvolgente</h3>
             <p>Selamat datang kembali!</p>
         </div>
