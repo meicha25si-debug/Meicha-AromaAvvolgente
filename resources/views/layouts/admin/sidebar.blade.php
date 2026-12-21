@@ -3,9 +3,9 @@
     <nav class="navbar bg-secondary navbar-dark">
         <a href="{{ route('admin.dashboard') }}" class="navbar-brand mx-4 mb-3">
             <h3 class="text-primary">
-                <img src="{{ asset('admin-template/img/logo.svg') }}"
+                <img src="{{ asset('guest/images/logo-bakery.webp') }}"
                      alt="Logo Aroma Avvolgente"
-                     style="width: 35px; height: 35px;">
+                     style="width: 42px; height: 42px; object-fit: contain;">
                 Aroma Avvolgente
             </h3>
         </a>

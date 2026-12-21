@@ -126,14 +126,14 @@
             <div class="detail-box">
               <div class="heading_container">
                 <h2>
-                  About Our Company
+                  Tentang Aroma Avvolgente
                 </h2>
               </div>
               <p>
-                Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web pagend web page editors now use Lorem Ipsum as their default model text, </p>
-              <a href="#">
+                Aroma Avvolgente adalah toko roti dan kue yang hadir untuk memberikan kebahagiaan melalui berbagai pilihan produk bakery yang lezat dan berkualitas. Setiap produk dibuat dengan penuh perhatian menggunakan bahan-bahan pilihan untuk menghadirkan cita rasa yang istimewa. Kami berkomitmen untuk menyediakan berbagai pilihan roti dan kue yang cocok dinikmati dalam setiap momen. Melalui Aroma Avvolgente, kami ingin menjadikan setiap gigitan sebagai pengalaman yang menyenangkan dan berkesan. </p>
+              <a href="#chocolate">
                 <span>
-                  Read More
+                  Lihat Produk Kami
                 </span>
                 <img src="{{ asset('guest/images/color-arrow.png') }}" alt="">
               </a>
@@ -141,7 +141,7 @@
           </div>
           <div class="col-md-6">
             <div class="img-box">
-              <img src="{{ asset('guest/images/about-img.png') }}" alt="">
+              <img src="{{ asset('guest/images/roti.jpg') }}" alt="Produk roti Aroma Avvolgente">
             </div>
           </div>
         </div>
@@ -232,24 +232,24 @@
         <div class="box">
           <div class="detail-box">
             <h2>
-              Offers on chocolates
+              Penawaran Spesial
             </h2>
             <h3>
-              Get 5% Offer <br>
-              any Chocolate items
+              Nikmati Kelezatan <br>
+              Roti dan Kue Pilihan Kami
             </h3>
-            <a href="">
-              Buy Now
+            <a href="#chocolate">
+              Jelajahi Produk
             </a>
           </div>
           <div class="img-box">
-            <img src="{{ asset('guest/images/offer-img.png') }}" alt="">
+            <img src="{{ asset('guest/images/roti-utama.webp') }}" alt="">
           </div>
         </div>
         <div class="btn-box">
-          <a href="">
+          <a href="#chocolate">
             <span>
-              See More
+              Lihat Selengkapnya
             </span>
             <img src="{{ asset('guest/images/color-arrow.png') }}" alt="">
           </a>
